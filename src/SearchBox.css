@@ -1,0 +1,81 @@
+.searchBox{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.searchBox form{
+  width: 100%;
+  max-width: 540px;
+  /* Bluish glass pane */
+  background: linear-gradient(180deg, rgba(124,140,255,0.10), rgba(124,140,255,0.04));
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(2,6,23,0.6);
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animated search icon */
+.search-icon {
+  color: #94a3ff;
+  transition: transform 200ms ease, opacity 200ms ease;
+  opacity: 0.95;
+}
+@keyframes search-pulse {
+  0% { transform: translateY(0); opacity: 0.95 }
+  50% { transform: translateY(-3px); opacity: 1 }
+  100% { transform: translateY(0); opacity: 0.95 }
+}
+.searchBox form:focus-within .search-icon {
+  animation: search-pulse 1.2s infinite ease-in-out;
+}
+
+/* Use a stronger bluish focus color */
+.searchBox .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 8px 30px rgba(124,140,255,0.22);
+  border-color: rgba(124,140,255,0.95);
+}
+.searchBox h3{
+  width:100%;
+  margin: 0 0 0.5rem 0;
+  text-align: left;
+  color: #e6eef8;
+  font-size: 1.05rem;
+}
+
+/* make input wider and responsive */
+.searchBox .MuiFormControl-root{
+  flex: 1 1 auto;
+}
+
+/* Highlight the input and form when focused */
+.searchBox form:focus-within{
+  box-shadow: 0 10px 30px rgba(100, 110, 255, 0.15), 0 2px 8px rgba(0,0,0,0.45);
+  border: 1px solid rgba(100,110,255,0.25);
+  transform: translateY(-2px);
+}
+
+/* Outline and glow for the actual TextField */
+.searchBox .MuiOutlinedInput-root{
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+.searchBox .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 6px 20px rgba(100,110,255,0.18);
+  border-color: rgba(100,110,255,0.9);
+}
+
+.searchBox .MuiInputLabel-root.Mui-focused{
+  color: #94a3ff;
+}
+
+.searchBox .MuiButton-root{
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+}
+
+@media (max-width: 600px){
+  .searchBox form{ flex-direction: column; gap: 0.5rem; align-items: stretch }
+  .searchBox .MuiFormControl-root{ width:100% }
+}
